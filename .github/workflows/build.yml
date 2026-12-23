@@ -12,12 +12,13 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: android-actions/setup-android@v3
       - run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses --sdk_root=$ANDROID_HOME >/dev/null 2>&1 || true
           mkdir -p app/src/main/java/com/creditcollection/app
-          echo 'rootProject.name = "CreditCollection"' > settings.gradle
-          echo 'include ":app"' >> settings.gradle
-          echo 'android.useAndroidX=true' > gradle.properties
+          printf 'rootProject.name = "CreditCollection"\ninclude ":app"\n' > settings.gradle
+          printf 'android.useAndroidX=true\n' > gradle.properties
           printf 'buildscript {\n repositories { google(); mavenCentral() }\n dependencies { classpath "com.android.tools.build:gradle:8.1.4" }\n}\n' > build.gradle
           printf 'plugins { id "com.android.application" }\nandroid { namespace "com.creditcollection.app"; compileSdk 34; defaultConfig { applicationId "com.creditcollection.app"; minSdk 21; targetSdk 34; versionCode 1; versionName "1.0" } }\ndependencies { implementation "androidx.appcompat:appcompat:1.6.1" }\n' > app/build.gradle
           printf '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.INTERNET"/><application android:label="Credit Collection" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>' > app/src/main/AndroidManifest.xml
