@@ -19,7 +19,7 @@ jobs:
           echo "android.useAndroidX=true" > gradle.properties
           mkdir -p app/src/main/java/com/creditcollection/app
           mkdir -p app/src/main/res/drawable
-          cp app/src/main/prescription_icon_256.png app/src/main/res/drawable/prescription_icon_256.png
+          cp app/src/main/credit_icon.png app/src/main/res/drawable/credit_icon.png
           cat << 'EOF' > settings.gradle
           pluginManagement {
             repositories {
@@ -62,7 +62,7 @@ jobs:
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
-            <application android:label="Credit Collection" android:icon="@drawable/prescription_icon_256" android:roundIcon="@drawable/prescription_icon_256" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <application android:label="Credit Collection" android:icon="@drawable/credit_icon" android:roundIcon="@drawable/credit_icon" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
